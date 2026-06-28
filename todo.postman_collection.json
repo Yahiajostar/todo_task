@@ -1,0 +1,276 @@
+{
+  "info": {
+    "_postman_id": "3f3d0d6c-19d5-48d0-8d22-b3889d274b25",
+    "name": "todo",
+    "description": "# Todo API\n\nThis collection covers the **Todo Management API** — a RESTful API for managing **Categories** and **Tasks**. It is organized into two resource groups:\n\n- **Category** — Create, read, update, and delete task categories.\n- **Task** — Create, read, update, and delete tasks, each associated with a category.\n\n## Base URL\n\n```\nhttp://127.0.0.1:8080\n```\n\n> Make sure your local server is running on port `8080` before sending any requests.\n\n## Resources\n\n### Categories (`/api/categories`)\n\nCategories are used to group and organize tasks. Each category has a `name` field.\n\n| Method | Endpoint | Description |\n|--------|----------|-------------|\n| GET | `/api/categories` | Retrieve all categories |\n| POST | `/api/categories` | Create a new category |\n| PUT | `/api/categories/{id}` | Update an existing category by ID |\n| DELETE | `/api/categories/{id}` | Delete a category by ID |\n\n### Tasks (`/api/tasks`)\n\nTasks are the core resource of this API. Each task belongs to a category and has a title, description, and completion status.\n\n| Method | Endpoint | Description |\n|--------|----------|-------------|\n| GET | `/api/tasks` | Retrieve all tasks |\n| POST | `/api/tasks` | Create a new task |\n| PUT | `/api/tasks/{id}` | Update an existing task by ID |\n| DELETE | `/api/tasks/{id}` | Delete a task by ID |\n\n## Request Format\n\n- All request bodies use **JSON** format.\n- Include the `Accept: application/json` header on requests that send a body.\n\n## Task Fields\n\n| Field | Type | Description |\n|-------|------|-------------|\n| `category_id` | integer | The ID of the category this task belongs to |\n| `title` | string | The title of the task |\n| `description` | string | A detailed description of the task |\n| `is_completed` | boolean | Whether the task has been completed |",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55830124",
+    "_collection_link": "https://go.postman.co/collection/55830124-3f3d0d6c-19d5-48d0-8d22-b3889d274b25?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Category",
+      "item": [
+        {
+          "name": "GetAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8080/api/categories",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"cat 2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8080/api/categories",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"cattt 1\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8080/api/categories/2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "categories",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8080/api/categories/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "categories",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "item": [
+        {
+          "name": "GetAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8080/api/tasks",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"category_id\": 2,\r\n    \"title\": \"title 1\",\r\n    \"description\": \"test postman\",\r\n    \"is_completed\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8080/api/tasks",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"category_id\": 2,\r\n    \"title\":  \"test brdo\",\r\n    \"is_completed\": true \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8080/api/tasks/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "tasks",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8080/api/tasks/2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "tasks",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
